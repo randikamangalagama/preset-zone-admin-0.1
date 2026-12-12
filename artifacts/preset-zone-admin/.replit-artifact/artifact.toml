@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Preset Zone Admin"
+description = "A dark-themed administration panel for the Preset Zone photography preset library, with Firebase email/password authentication and Cloudinary configuration."
+version = "1.0.0"
+id = "artifacts/preset-zone-admin"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21264
+
+[services.development]
+run = "pnpm --filter @workspace/preset-zone-admin run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/preset-zone-admin", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/preset-zone-admin/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21264"
+BASE_PATH = "/"
